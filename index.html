@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CPD — Полицейский департамент RPM South</title>
+<meta name="claude:search" content="Сайт вымышленного полицейского департамента CPD штата RPM South для ролевого сервера. Анимированный радар и сирена, подразделения, система званий, шаги вступления и контакты. Тёмный синий стиль с золотыми акцентами, есть светлая тема.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#eef1f7;--surface:#fff;--ink:#0a1530;--muted:#4f5b77;--blue:#1d4ed8;--red:#e11d48;--gold:#b7791f;--line:rgba(10,21,48,.12);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060b1a;--surface:#0e1830;--ink:#eaf0ff;--muted:#93a1c4;--blue:#5b8cff;--red:#ff4d6d;--gold:#f5c451;--line:rgba(234,240,255,.13);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#060b1a;--surface:#0e1830;--ink:#eaf0ff;--muted:#93a1c4;--blue:#5b8cff;--red:#ff4d6d;--gold:#f5c451;--line:rgba(234,240,255,.13);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1.05;font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.eyebrow{display:block;font:600 13px Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px Oswald,sans-serif;letter-spacing:.08em}
+.logo svg{width:28px;height:32px}
+nav{display:flex;gap:2px}
+nav a{padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{background:var(--line)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 96px;isolation:isolate}
+.siren{position:absolute;top:-160px;width:560px;height:560px;border-radius:50%;filter:blur(70px);z-index:-1;opacity:.5}
+.siren.r{left:-200px;background:var(--red);animation:flashR 1.6s infinite}
+.siren.b{right:-200px;background:var(--blue);animation:flashB 1.6s infinite}
+@keyframes flashR{0%,45%{opacity:.55}50%,95%{opacity:.08}100%{opacity:.55}}
+@keyframes flashB{0%,45%{opacity:.08}50%,95%{opacity:.55}100%{opacity:.08}}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:14px}
+.badge b{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+.hero h1{font-size:clamp(46px,9vw,104px);margin:20px 0 14px;font-weight:700}
+.hero h1 span{display:block;opacity:0;transform:translateY(30px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.15s;color:transparent;-webkit-text-stroke:2px var(--gold)}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero p{max-width:50ch;color:var(--muted);font-size:18px;opacity:0;animation:rise .8s .35s forwards}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;opacity:0;animation:rise .8s .5s forwards}
+.btn{display:inline-flex;align-items:center;padding:14px 26px;border-radius:10px;font:600 16px Manrope,sans-serif;text-decoration:none;border:1.5px solid transparent;transition:transform .25s,box-shadow .25s,background .25s}
+.btn.main{background:var(--blue);color:#fff;box-shadow:0 12px 26px -12px var(--blue)}
+.btn.main:hover{transform:translateY(-3px);box-shadow:0 18px 30px -12px var(--blue)}
+.btn.ghost{border-color:var(--gold);color:var(--gold)}
+.btn.ghost:hover{background:var(--gold);color:#0a1530;transform:translateY(-3px)}
+
+/* radar */
+.radar{position:relative;aspect-ratio:1;max-width:440px;margin:0 auto;width:100%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--blue) 22%,var(--surface)),var(--surface) 70%);border:1px solid var(--line);box-shadow:0 0 0 8px color-mix(in srgb,var(--blue) 8%,transparent),0 40px 80px -40px var(--blue);overflow:hidden;opacity:0;animation:rise .9s .3s forwards}
+.radar svg{position:absolute;inset:0;width:100%;height:100%}
+.rings circle{fill:none;stroke:var(--line);stroke-width:1.2}
+.rings path{stroke:var(--line);stroke-width:1}
+.sweep{transform-origin:50% 50%;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blip{fill:var(--gold);animation:bl 4s infinite}
+.blip:nth-of-type(2){animation-delay:1s}.blip:nth-of-type(3){animation-delay:2s}.blip:nth-of-type(4){animation-delay:3s}
+@keyframes bl{0%{opacity:1;r:5}30%{opacity:.9}100%{opacity:0;r:12}}
+.radar-label{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);font:600 12px Manrope;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+
+/* ticker */
+.ticker{background:var(--blue);color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0;border-block:3px solid var(--gold)}
+.ticker div{display:inline-block;animation:run 28s linear infinite;font:600 18px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.ticker span{margin:0 26px}
+.ticker span::after{content:"★";margin-left:52px;color:var(--gold)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+section{padding:88px 0}
+h2{font-size:clamp(32px,5vw,54px);margin-bottom:34px}
+
+/* stats */
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 16px;text-align:center;transition:transform .3s,border-color .3s}
+.stat:hover{transform:translateY(-5px);border-color:var(--gold)}
+.stat b{display:block;font:700 46px/1 Oswald,sans-serif;color:var(--gold)}
+.stat span{color:var(--muted);font-size:15px;font-weight:600}
+
+/* about */
+#about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+#about p{margin:0 0 16px;color:var(--muted);font-size:18px}
+#about .big{color:var(--ink);font-size:22px;font-weight:600}
+.motto{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.motto span{padding:8px 16px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font:600 14px Oswald;letter-spacing:.14em;text-transform:uppercase}
+
+/* divisions */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 24px;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.card::before{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--red),var(--blue));transition:width .5s}
+.card:hover{transform:translateY(-8px);border-color:var(--blue);box-shadow:0 28px 46px -30px var(--blue)}
+.card:hover::before{width:100%}
+.card .num{position:absolute;top:16px;right:20px;font:700 15px Oswald;color:var(--muted);opacity:.5}
+.card svg{width:44px;height:44px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px;transition:transform .4s}
+.card:hover svg{transform:scale(1.15) rotate(-6deg)}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+
+/* ranks */
+.ranks{display:grid;gap:10px;max-width:760px}
+.rank{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 20px;transition:transform .3s,border-color .3s}
+.rank:hover{transform:translateX(10px);border-color:var(--gold)}
+.rank i{font:700 14px Oswald;color:var(--gold);width:34px;letter-spacing:.06em;font-style:normal}
+.rank b{font:600 20px Oswald;letter-spacing:.05em;text-transform:uppercase;flex:1}
+.rank span{display:flex;gap:4px}
+.rank span em{width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{position:relative;padding:26px 22px;border:1px dashed color-mix(in srgb,var(--blue) 60%,transparent);border-radius:16px}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font:700 40px Oswald;color:var(--red);margin-bottom:6px}
+.step h3{font-size:20px;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* contacts */
+#contacts{background:linear-gradient(135deg,#0b1d4d,#0a1530);color:#eaf0ff}
+#contacts h2{color:#fff}
+.contact{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.contact big{display:block;font:700 clamp(40px,8vw,84px) Oswald;color:var(--gold);line-height:1}
+.contact small{display:block;opacity:.7;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+footer{padding:28px 0 36px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+[hidden]{display:none!important}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+.garland{position:absolute;left:0;right:0;top:100%;height:30px;display:flex;justify-content:space-around;pointer-events:none}
+.garland::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.garland i{position:relative;width:9px;height:15px;border-radius:50% 50% 50% 50%/35% 35% 65% 65%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:tw 1.8s ease-in-out infinite}
+.garland i::before{content:"";position:absolute;top:-4px;left:2px;width:5px;height:5px;background:#555;border-radius:1px}
+.garland i:nth-child(4n+1){--c:#ff4d6d}.garland i:nth-child(4n+2){--c:#f5c451}.garland i:nth-child(4n+3){--c:#5b8cff}.garland i:nth-child(4n){--c:#22c55e}
+.garland i:nth-child(odd){animation-delay:-.9s;top:5px}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.85)}}
+nav a.nav-rep{border:1px solid var(--gold);color:var(--gold)}
+nav a.on{background:var(--gold);color:#0a1530}
+.ny{padding:52px 0 36px}
+.ny .wrap{display:flex;align-items:center;justify-content:center;gap:34px;flex-wrap:wrap;text-align:center}
+.tree{width:120px;height:150px;overflow:visible}
+.tree .l{animation:tw 1.4s ease-in-out infinite}
+.tree .l:nth-child(2n){animation-delay:-.5s}.tree .l:nth-child(3n){animation-delay:-1s}
+.tree .star{transform-origin:60px 14px;animation:spinst 6s ease-in-out infinite;filter:drop-shadow(0 0 8px #f5c451)}
+@keyframes spinst{50%{transform:scale(1.25) rotate(18deg)}}
+.ny h2{font-size:clamp(26px,4vw,40px);margin-bottom:16px}
+.cd{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cd div{min-width:78px;background:var(--surface);border:1px solid var(--gold);border-radius:14px;padding:12px 8px;box-shadow:0 0 24px -10px var(--gold)}
+.cd b{display:block;font:700 38px/1 Oswald,sans-serif;color:var(--gold)}
+.cd small{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-weight:600}
+.rep{padding:56px 0 90px}
+.rep-lead{color:var(--muted);max-width:60ch;margin:-12px 0 26px;font-size:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.tabs button{font:600 15px Manrope,sans-serif;padding:11px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:all .25s}
+.tabs button:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 22px -12px var(--blue)}
+.rep-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+form#f{display:grid;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;animation:rise .5s both}
+.fld label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.fld label em{color:var(--muted);font-style:normal;font-weight:500}
+.fld input,.fld textarea{width:100%;font:400 16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.fld textarea{min-height:110px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 22%,transparent)}
+.fld.bad input,.fld.bad textarea{border-color:var(--red);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.out{position:sticky;top:calc(env(safe-area-inset-top,0px) + 90px);background:linear-gradient(160deg,#0b1d4d,#0a1530);color:#eaf0ff;border-radius:20px;padding:26px;border:1px solid var(--gold)}
+.out h3{font-size:22px;color:var(--gold);margin-bottom:12px}
+.out pre{white-space:pre-wrap;word-break:break-word;margin:0 0 18px;font:400 15px/1.55 Manrope,sans-serif;max-height:340px;overflow:auto;opacity:.92}
+.out .cta2{display:flex;flex-wrap:wrap;gap:10px}
+.out .btn{cursor:pointer;font-family:Manrope,sans-serif}
+.out .hint{margin:16px 0 0;font-size:13.5px;opacity:.7}
+@media (max-width:900px){.rep-grid{grid-template-columns:1fr}.out{position:static}}
+@media (max-width:640px){nav a.hm{display:none}.ny{padding:40px 0 20px}.garland{height:26px}}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero{padding:48px 0 64px}
+  .hero .wrap,#about .wrap{grid-template-columns:1fr;gap:34px}
+  .grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  section{padding:64px 0}
+}
+@media (max-width:560px){
+  .grid,.steps{grid-template-columns:1fr}
+  nav a{padding:8px 9px;font-size:14px}
+  .logo{font-size:18px}
+  .bar{height:58px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+  .rv{opacity:1;transform:none}.ticker div{animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header><div class="wrap bar">
+  <a class="logo" href="#top" aria-label="CPD"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M14 1l12 4v10c0 8-5 13-12 16C7 28 2 23 2 15V5z" fill="var(--blue)" stroke="var(--gold)" stroke-width="2"/><path d="M14 8l2 4 4 .6-3 3 .8 4.2L14 17.6 10.2 19.8 11 15.600l-3-3 4-.6z" fill="var(--gold)"/></svg>CPD</a>
+  <nav aria-label="Разделы">
+    <a class="hm" href="#about">О нас</a><a class="hm" href="#units">Отделы</a><a class="hm" href="#ranks">Звания</a><a href="#join">Набор</a><a href="#contacts">Связь</a><a class="nav-rep" href="#reports">Заявления</a>
+  </nav>
+</div><div class="garland" id="garland" aria-hidden="true"></div></header>
+
+<main id="top"><div id="view-home">
+<div class="hero">
+  <div class="siren r"></div><div class="siren b"></div>
+  <div class="wrap">
+    <div>
+      <span class="badge"><b></b>🎄 С наступающим 2027-м · набор открыт</span>
+      <h1><span>Полиция</span><span>RPM South</span></h1>
+      <p>Соблюдаем закон, защищаем жителей и держим порядок на улицах южного штата. Честь, дисциплина, команда — присоединяйтесь к CPD.</p>
+      <div class="cta">
+        <a class="btn main" href="#join">Вступить в ряды</a>
+        <a class="btn ghost" href="#contacts">Связаться</a>
+      </div>
+    </div>
+    <div class="radar" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b8cff" stop-opacity="0"/><stop offset="1" stop-color="#5b8cff" stop-opacity=".55"/></linearGradient></defs>
+        <g class="rings"><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="180"/><path d="M200 20V380M20 200H380"/></g>
+        <g class="sweep"><path d="M200 200L200 20A180 180 0 0 1 327 73Z" fill="url(#sw)"/><path d="M200 200V20" stroke="#5b8cff" stroke-width="2"/></g>
+        <circle class="blip" cx="260" cy="120" r="5"/><circle class="blip" cx="140" cy="250" r="5"/><circle class="blip" cx="290" cy="270" r="5"/><circle class="blip" cx="120" cy="140" r="5"/>
+        <circle cx="200" cy="200" r="6" fill="#e11d48"/>
+      </svg>
+      <span class="radar-label">Патруль · RPM South</span>
+    </div>
+  </div>
+</div>
+
+<section class="ny" aria-label="До Нового года"><div class="wrap">
+  <svg class="tree" viewBox="0 0 120 150" aria-hidden="true"><path class="star" d="M60 2l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#f5c451"/><path d="M60 18L28 62h64z" fill="#1f9d55"/><path d="M60 40L18 96h84z" fill="#17894a"/><path d="M60 66L8 128h104z" fill="#0f7a3f"/><rect x="52" y="128" width="16" height="18" rx="2" fill="#7a4a21"/><circle class="l" cx="52" cy="46" r="3" fill="#ff4d6d"/><circle class="l" cx="68" cy="54" r="3" fill="#f5c451"/><circle class="l" cx="40" cy="80" r="3" fill="#5b8cff"/><circle class="l" cx="74" cy="84" r="3" fill="#ff4d6d"/><circle class="l" cx="58" cy="96" r="3" fill="#f5c451"/><circle class="l" cx="28" cy="114" r="3" fill="#f5c451"/><circle class="l" cx="54" cy="116" r="3" fill="#5b8cff"/><circle class="l" cx="88" cy="112" r="3" fill="#ff4d6d"/></svg>
+  <div><h2 id="cd-t">До Нового 2027 года</h2><div class="cd"><div><b id="cd-d">0</b><small>дней</small></div><div><b id="cd-h">0</b><small>часов</small></div><div><b id="cd-m">0</b><small>минут</small></div><div><b id="cd-s">0</b><small>секунд</small></div></div></div>
+</div></section>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Служим и защищаем</span><span>Закон и порядок</span><span>CPD · RPM South</span><span>Честь · Долг · Команда</span>
+  <span>Служим и защищаем</span><span>Закон и порядок</span><span>CPD · RPM South</span><span>Честь · Долг · Команда</span>
+</div></div>
+
+<section class="stats" aria-label="Цифры">
+  <div class="wrap">
+    <div class="stat rv"><b data-n="24">0</b><span>часа в сутки на посту</span></div>
+    <div class="stat rv"><b data-n="60">0</b><span>офицеров в штате</span></div>
+    <div class="stat rv"><b data-n="6">0</b><span>отделов</span></div>
+    <div class="stat rv"><b data-n="7">0</b><span>званий</span></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2 class="rv"><span class="eyebrow">О департаменте</span>Закон. Порядок. Команда.</h2>
+    <div class="rv">
+      <p class="big">CPD — полицейский департамент штата RPM South. Мы отвечаем за безопасность города, расследуем преступления и помогаем жителям.</p>
+      <p>У нас понятная система званий, обучение для новичков и активная жизнь отделов. Здесь ценят дисциплину, грамотную рацию и умение работать в связке.</p>
+      <div class="motto"><span>Честь</span><span>Долг</span><span>Команда</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="units" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv"><span class="eyebrow">Структура</span>Отделы CPD</h2>
+    <div class="grid">
+      <article class="card rv"><span class="num">01</span><svg viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 17-16 22C15 39 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/></svg><h3>Патрульная служба</h3><p>Основа департамента: дежурство на улицах, реагирование на вызовы и первичная работа на месте.</p></article>
+      <article class="card rv"><span class="num">02</span><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="M30 30l12 12"/></svg><h3>Детективы</h3><p>Расследование сложных дел: улики, допросы, ордера и работа с прокуратурой.</p></article>
+      <article class="card rv"><span class="num">03</span><svg viewBox="0 0 48 48"><path d="M8 30h32l-3-10H11zM12 30v6M36 30v6"/><circle cx="14" cy="26" r="1.5"/><circle cx="34" cy="26" r="1.5"/><path d="M20 14h8"/></svg><h3>Дорожный патруль</h3><p>Контроль движения, погони, остановки и безопасность на трассах штата.</p></article>
+      <article class="card rv"><span class="num">04</span><svg viewBox="0 0 48 48"><path d="M24 4v10M24 34v10M4 24h10M34 24h10"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="3"/></svg><h3>Спецназ</h3><p>Особо опасные задержания и операции. Отбор жёсткий, подготовка — серьёзная.</p></article>
+      <article class="card rv"><span class="num">05</span><svg viewBox="0 0 48 48"><path d="M6 36c6-14 10-20 18-20s12 6 18 20z"/><path d="M24 16V8M18 8h12"/></svg><h3>Воздушная поддержка</h3><p>Вертолёты и обзор с высоты: поиск, преследование и координация наземных групп.</p></article>
+      <article class="card rv"><span class="num">06</span><svg viewBox="0 0 48 48"><path d="M10 38V16l14-8 14 8v22z"/><path d="M18 38V26h12v12M24 14v6"/></svg><h3>Академия</h3><p>Обучение новичков: правила, радиообмен, тактика и стажировка с наставником.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="ranks" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv"><span class="eyebrow">Карьера</span>Система званий</h2>
+    <div class="ranks">
+      <div class="rank rv"><i>01</i><b>Рядовой</b><span><em></em></span></div>
+      <div class="rank rv"><i>02</i><b>Сержант</b><span><em></em><em></em></span></div>
+      <div class="rank rv"><i>03</i><b>Лейтенант</b><span><em></em><em></em><em></em></span></div>
+      <div class="rank rv"><i>04</i><b>Старший лейтенант</b><span><em></em><em></em><em></em><em></em></span></div>
+      <div class="rank rv"><i>05</i><b>Спецназ</b><span><em></em><em></em><em></em><em></em><em></em></span></div>
+      <div class="rank rv"><i>06</i><b>Полковник <small style="font:500 14px Manrope;color:var(--muted);text-transform:none;letter-spacing:0">(зам. шерифа)</small></b><span><em></em><em></em><em></em><em></em><em></em><em></em></span></div>
+      <div class="rank rv"><i>07</i><b>Шериф</b><span><em></em><em></em><em></em><em></em><em></em><em></em><em></em></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="join" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv"><span class="eyebrow">Набор</span>Как вступить</h2>
+    <div class="steps">
+      <div class="step rv"><h3>Заявка</h3><p>Заполните анкету и расскажите о своём опыте в ролевой игре.</p></div>
+      <div class="step rv"><h3>Собеседование</h3><p>Короткий разговор с офицером: правила, мотивация, адекватность.</p></div>
+      <div class="step rv"><h3>Академия</h3><p>Пройдите обучение и сдайте экзамен по радиообмену и тактике.</p></div>
+      <div class="step rv"><h3>Присяга</h3><p>Получите жетон, наставника и выходите на первое дежурство.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <h2 class="rv"><span class="eyebrow">Контакты</span>Связь с руководством</h2>
+    <div class="contact rv">
+      <div><small>Дежурная часть</small><big>CPD · 911</big></div>
+      <a class="btn ghost" href="#">Наш Discord</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<div id="view-reports" hidden>
+<section class="rep"><div class="wrap">
+  <span class="eyebrow">Приёмная</span>
+  <h2>Заявления и жалобы</h2>
+  <p class="rep-lead">Выберите тип обращения и заполните форму. Готовый текст появится справа — скопируйте его и отправьте руководству в Discord.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Тип обращения"></div>
+  <div class="rep-grid">
+    <form id="f" novalidate></form>
+    <aside class="out" aria-live="polite">
+      <h3>Готовый текст</h3>
+      <pre id="pre">Заполните форму — здесь появится текст обращения.</pre>
+      <div class="cta2"><button type="button" class="btn main" id="copy">Скопировать</button><a class="btn ghost" href="#" id="dsb">Открыть Discord</a></div>
+      <p class="hint">Сайт сам ничего не отправляет: после копирования вставьте текст в канал заявлений вашего Discord-сервера.</p>
+    </aside>
+  </div>
+</div></section>
+</div>
+</main>
+
+<footer><div class="wrap">© 2026 CPD · RPM South. Игровой проект, все совпадения случайны.</div></footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  function count(el){var n=+el.dataset.n,t=0,s=Math.max(1,Math.ceil(n/40));var i=setInterval(function(){t+=s;if(t>=n){t=n;clearInterval(i)}el.textContent=t},30)}
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});document.querySelectorAll('[data-n]').forEach(function(e){e.textContent=e.dataset.n});return}
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');var c=x.target.querySelector('[data-n]');if(c)count(c);io.unobserve(x.target)}})
+  },{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+(function(){
+  var home=document.getElementById('view-home'),rep=document.getElementById('view-reports');
+  function route(first){
+    var h=location.hash.slice(1),r=h==='reports';
+    home.hidden=r;rep.hidden=!r;
+    document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',r&&a.getAttribute('href')==='#reports')});
+    if(r){window.scrollTo(0,0)}
+    else if(h&&h!=='top'){var t=document.getElementById(h);if(t)setTimeout(function(){t.scrollIntoView()},30)}
+    else if(!first){window.scrollTo(0,0)}
+  }
+  addEventListener('hashchange',function(){route(false)});route(true);
+
+  /* garland */
+  var g=document.getElementById('garland'),n=Math.max(8,Math.round(innerWidth/44));
+  for(var i=0;i<n;i++)g.appendChild(document.createElement('i'));
+
+  /* snow */
+  var c=document.getElementById('snow');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){c.remove()}else{
+    var x=c.getContext('2d'),W,H,P=[];
+    var mk=function(r){return{x:Math.random()*W,y:r?Math.random()*H:-10,r:Math.random()*2.6+.8,s:Math.random()*.9+.35,d:Math.random()*6.28,w:Math.random()*.02+.005}};
+    var rs=function(){W=c.width=innerWidth;H=c.height=innerHeight;P=[];for(var i=0;i<Math.min(120,Math.round(W/12));i++)P.push(mk(true))};
+    var f=function(){
+      x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(70,110,210,.7)';x.shadowBlur=5;
+      for(var i=0;i<P.length;i++){var p=P[i];p.d+=p.w;p.y+=p.s;p.x+=Math.sin(p.d)*.5;
+        if(p.y>H+8){P[i]=mk(false);p=P[i]}
+        x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()}
+      requestAnimationFrame(f)};
+    rs();addEventListener('resize',rs);f();
+  }
+
+  /* countdown */
+  var T=new Date(2027,0,1,0,0,0);
+  function set(id,v){document.getElementById(id).textContent=v}
+  function cd(){var s=Math.max(0,Math.floor((T-new Date())/1000));
+    set('cd-d',Math.floor(s/86400));set('cd-h',Math.floor(s%86400/3600));set('cd-m',Math.floor(s%3600/60));set('cd-s',s%60);
+    if(!s)set('cd-t','С Новым годом!')}
+  cd();setInterval(cd,1000);
+
+  /* reports */
+  var TY={
+    join:{l:'Вступление в CPD',f:[['Имя и фамилия персонажа','t'],['Ваш Discord','t'],['Возраст','n'],['Часов на сервере','n'],['Опыт в похожих ролях','a',1],['Почему хотите в CPD','a']]},
+    complaint:{l:'Жалоба на сотрудника',f:[['Ваше имя и фамилия','t'],['Ваш Discord','t'],['Сотрудник (имя, звание, жетон)','t'],['Дата и время','t'],['Что произошло','a'],['Доказательства (ссылки)','t',1]]},
+    incident:{l:'Заявление о происшествии',f:[['Ваше имя и фамилия','t'],['Ваш Discord','t'],['Дата и время','t'],['Место','t'],['Описание случившегося','a'],['Свидетели и доказательства','a',1]]},
+    osb:{l:'Покупка ОСБ — 20 000 $',f:[['Имя и фамилия персонажа','t'],['Ваш Discord','t'],['Номер паспорта (ID)','t'],['Есть ли 20 000 $ для оплаты (наличные или счёт)','t'],['Для чего вам нужна ОСБ','a']]},
+    pdd:{l:'Тест на ПДД',f:[['Имя и фамилия персонажа','t'],['Ваш Discord','t'],['Номер паспорта (ID)','t'],['Удобные дата и время теста','t'],['Сдавали ли тест ранее и есть ли опыт вождения','a',1]]},
+    idea:{l:'Предложение',f:[['Ваше имя','t'],['Ваш Discord','t'],['Ваше предложение','a']]}
+  };
+  var cur='join',tabs=document.getElementById('tabs'),form=document.getElementById('f'),pre=document.getElementById('pre');
+  function upd(){
+    var d=TY[cur],out=['**'+d.l+'**'],any=false;
+    form.querySelectorAll('.fld').forEach(function(w,i){var v=w.querySelector('input,textarea').value.trim();if(v){any=true;out.push('**'+d.f[i][0]+':** '+v)}});
+    pre.textContent=any?out.join('\n'):'Заполните форму — здесь появится текст обращения.';
+  }
+  function build(){
+    form.innerHTML='';
+    TY[cur].f.forEach(function(q){
+      var w=document.createElement('div');w.className='fld';
+      var lb=document.createElement('label');lb.textContent=q[0];
+      if(q[2]){var em=document.createElement('em');em.textContent=' (необязательно)';lb.appendChild(em)}
+      var el=document.createElement(q[1]==='a'?'textarea':'input');
+      if(q[1]==='n'){el.type='number';el.min=0}else if(q[1]==='t'){el.type='text'}
+      el.addEventListener('input',function(){w.classList.remove('bad');upd()});
+      w.appendChild(lb);w.appendChild(el);form.appendChild(w);
+    });
+    upd();
+  }
+  Object.keys(TY).forEach(function(k){
+    var b=document.createElement('button');b.type='button';b.textContent=TY[k].l;b.setAttribute('aria-pressed',k===cur);
+    b.onclick=function(){cur=k;tabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});build()};
+    tabs.appendChild(b);
+  });
+  build();
+  var cb=document.getElementById('copy');
+  cb.onclick=function(){
+    var bad=null;
+    form.querySelectorAll('.fld').forEach(function(w,i){var v=w.querySelector('input,textarea').value.trim();if(!v&&!TY[cur].f[i][2]){w.classList.remove('bad');void w.offsetWidth;w.classList.add('bad');if(!bad)bad=w}});
+    if(bad){bad.querySelector('input,textarea').focus();return}
+    var txt=pre.textContent;
+    function ok(){cb.textContent='Скопировано ✓';setTimeout(function(){cb.textContent='Скопировать'},2200)}
+    function fb(){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}
+    try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}
+  };
+})();
+</script>
+</body>
+</html>
